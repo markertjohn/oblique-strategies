@@ -7,6 +7,9 @@ body {
   overflow: hidden;
 }
 
+<div id="bg"></div>
+
+
 h1 {
   font-size: 2.5em;
   text-shadow: 0 0 20px #9a7dff;
@@ -59,18 +62,32 @@ button:hover {
 }
 
 
-/* Subtle twinkling stars */
-body::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-background: url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
-  opacity: 0.2;
-  animation: twinkle 10s linear infinite;
+/* Background strategies layer */
+#bg{
+  position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;
+  color:#fff;
 }
 
-@keyframes twinkle {
-  from { background-position: 0 0; }
-  to { background-position: 1000px 1000px; }
+/* Two long blocks of text that scroll upward in a loop */
+.bgText{
+  position:absolute; left:0; right:0; top:0;
+  padding:40px 6vw;
+  font-size:14px; line-height:1.8; letter-spacing:.02em;
+  opacity:.08;            /* semi-hidden */
+  white-space:normal;     /* allow wrapping */
+  column-count:3;         /* multi-column wall */
+  column-gap:2.2rem;
+  text-align:justify;
+  animation:scrollY 40s linear infinite;
 }
+
+/* second block starts halfway for a seamless loop */
+.bgText.delay { animation-delay: 20s; }
+
+@keyframes scrollY { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+/* make sure foreground sits above */
+h1, #card, #draw, #counter { position:relative; z-index:1; }
+
+
+
