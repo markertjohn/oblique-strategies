@@ -93,7 +93,7 @@ const strategies = [
 // Build a big wall of phrases from your existing strategies array
 const bg = document.getElementById('bg');
 if (bg) {
-  const wall = (strategies.join(' • ') + ' • ').repeat(25); // adjust repeat for density
+  const wall = (strategies.join(' • ') + ' • ').repeat(25);
   const a = document.createElement('div');
   const b = document.createElement('div');
   a.className = 'bgText';
@@ -102,4 +102,26 @@ if (bg) {
   b.textContent = wall;
   bg.append(a, b);
 }
+
+// === Draw button logic (add this) ===
+let count = 0;
+const drawBtn = document.getElementById('draw');
+const cardEl  = document.getElementById('card');
+const counter = document.getElementById('counter');
+
+drawBtn.addEventListener('click', () => {
+  const card = strategies[Math.floor(Math.random() * strategies.length)];
+  cardEl.classList.remove('show');
+  cardEl.classList.add('flip');
+  setTimeout(() => {
+    cardEl.textContent = card;
+    cardEl.classList.remove('flip');
+    cardEl.classList.add('show');
+  }, 300);
+
+  if (counter) {
+    count++;
+    counter.textContent = `Card #${count}`;
+  }
+});
 
