@@ -90,12 +90,25 @@ const strategies = [
 ];
 
 
+let count = 0;
+
+const strategies = [ /* your big list of 80 */ ];
+
 document.getElementById('draw').addEventListener('click', () => {
   const card = strategies[Math.floor(Math.random() * strategies.length)];
   const cardElement = document.getElementById('card');
+  const counter = document.getElementById('counter');
+
+  // flip effect
   cardElement.classList.remove('show');
+  cardElement.classList.add('flip');
   setTimeout(() => {
     cardElement.innerText = card;
+    cardElement.classList.remove('flip');
     cardElement.classList.add('show');
   }, 300);
+
+  // update counter
+  count++;
+  counter.innerText = `Card #${count}`;
 });
