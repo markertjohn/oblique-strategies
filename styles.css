@@ -50,6 +50,15 @@ button:hover {
   transform: scale(1);
 }
 
+#card {
+  perspective: 1000px;
+}
+#card.flip {
+  transform: rotateY(180deg);
+  transition: transform 0.6s;
+}
+
+
 /* Subtle twinkling stars */
 body::before {
   content: '';
