@@ -90,25 +90,16 @@ const strategies = [
 ];
 
 
-let count = 0;
+// Build a big wall of phrases from your existing strategies array
+const bg = document.getElementById('bg');
+if (bg) {
+  const wall = (strategies.join(' • ') + ' • ').repeat(25); // adjust repeat for density
+  const a = document.createElement('div');
+  const b = document.createElement('div');
+  a.className = 'bgText';
+  b.className = 'bgText delay';
+  a.textContent = wall;
+  b.textContent = wall;
+  bg.append(a, b);
+}
 
-const strategies = [ /* your big list of 80 */ ];
-
-document.getElementById('draw').addEventListener('click', () => {
-  const card = strategies[Math.floor(Math.random() * strategies.length)];
-  const cardElement = document.getElementById('card');
-  const counter = document.getElementById('counter');
-
-  // flip effect
-  cardElement.classList.remove('show');
-  cardElement.classList.add('flip');
-  setTimeout(() => {
-    cardElement.innerText = card;
-    cardElement.classList.remove('flip');
-    cardElement.classList.add('show');
-  }, 300);
-
-  // update counter
-  count++;
-  counter.innerText = `Card #${count}`;
-});
