@@ -1,127 +1,121 @@
+// Cosmic Oracle deck: John's own oblique strategies.
+// The first block is the Cosmic Oracle set (Figma Make, Aug 2025).
+// The second block is the rest of his personal list, written in the same voice.
 const strategies = [
-  "Start from the ending you fear.",
-  "Subtract one proud detail.",
-  "Make the mistake twice, on purpose.",
-  "Trade polish for momentum.",
-  "Limit yourself to three moves.",
-  "Invert foreground and background roles.",
-  "Let silence answer first.",
-  "Use the wrong tool expertly.",
-  "Make it work upside down.",
-  "Hide the center; frame the edges.",
-  "Reduce variety, increase contrast.",
-  "Stretch time until it snaps.",
-  "Give the problem a costume.",
-  "Move one decision to chance.",
-  "Repeat the smallest fragment.",
-  "Break symmetry, keep balance.",
-  "Replace accuracy with attitude.",
-  "Switch scale: miniature → monumental.",
-  "Explain it to a plant.",
-  "Choose the second-best option.",
-  "Erase the clever part.",
-  "Slow everything to 60%.",
-  "Cut the loudest color.",
-  "Use only straight lines today.",
-  "Use only curves today.",
-  "Echo the error as a motif.",
-  "Make the interface disappear.",
-  "Let rhythm lead design.",
-  "Ask what would embarrass you.",
-  "Design for one person you know.",
-  "Introduce an unnecessary rule.",
-  "Swap materials, not forms.",
-  "Constrain to two fonts, infinite spacing.",
-  "Make the shadow the hero.",
-  "Stop at version 0.7.",
-  "Add friction where it’s too smooth.",
-  "Work with half the data.",
-  "Choose one verb and obey it.",
-  "Translate it into a map.",
-  "Leave one piece unfinished.",
-  "Declare a holiday from taste.",
-  "Make it readable from far away.",
-  "Use one color; vary light.",
-  "Describe it without adjectives.",
-  "Replace lines with dots.",
-  "Replace dots with lines.",
-  "Let randomness pick the order.",
-  "Mirror once, then nudge off-axis.",
-  "Change the tool every 10 minutes.",
-  "Freeze the part that keeps moving.",
-  "Move the part that stays still.",
-  "Add a rule you must break later.",
-  "Crop to the most awkward area.",
-  "Start with the constraint you avoid.",
-  "Design for five minutes of use.",
-  "Design for five years of neglect.",
-  "Split it into three equal wrong parts.",
-  "Name it before you make it.",
-  "Rename it after you make it.",
-  "Turn a warning into a feature.",
-  "Expose the scaffolding.",
-  "Steal the rhythm from a song.",
-  "Remove all borders.",
-  "Only borders, no fills.",
-  "Use the cheapest possible material.",
-  "Summarize in seven words.",
-  "Replace text with an icon.",
-  "Replace icon with text.",
-  "Follow the bug to its habitat.",
-  "Double the spacing; halve the elements.",
-  "Pretend it must be printed.",
-  "Pretend it must be whispered.",
-  "Design for gloves on hands.",
-  "Design for hands behind back.",
-  "Hide one easter egg of kindness.",
-  "Let gravity design the layout.",
-  "Enforce a grid, then skip one line.",
-  "Use three versions side by side.",
-  "Invite contradiction in the corner.",
-  "Ask what can be removed twice.",
-  "Draw it blindfolded, then refine.",
-  "Change one dimension only.",
-  "Treat the error as the brief.",
-  "Replace certainty with curiosity.",
-  "Give it a bedtime and wake time.",
-  "Turn requirements into haiku.",
-  "Make it work in monochrome first.",
-  "Stop before the final flourish."
+  "TUNE IN > TURN ON",
+  "USE AN OLD IDEA.EXE",
+  "WHAT WOULD YOUR CLOSEST FRIEND DO?",
+  "HONOR THY ERROR AS HIDDEN INTENTION",
+  "AMPLIFY THE EMBARRASSING DETAILS",
+  "EXECUTE PREVIOUS MISTAKES.BAT",
+  "TURN IT UPSIDE DOWN",
+  "THINK OF THE RADIO FREQUENCY",
+  "GIVE WAY TO WORST IMPULSE",
+  "WORK AGAINST BETTER JUDGEMENT",
+  "WHAT CONTEXT LOOKS RIGHT?",
+  "RUN CLUSTER ANALYSIS",
+  "MAGNIFY DIFFICULT DETAILS",
+  "PUT IN EARPLUGS.WAV",
+  "WATER.H2O",
+  "ALWAYS FIRST STEPS",
+  "DISPLAY YOUR TALENTS",
+  "FACED WITH CHOICE > DO BOTH",
+  "USE FEWER NOTES",
+  "WORK AT DIFFERENT SPEED",
+  "CONSIDER TRANSITIONS",
+  "WHAT ARE YOU THINKING NOW?",
+  "STEAL A SOLUTION",
+  "SLOW PREP / FAST EXECUTION",
+  "MOST IMPORTANT = EASILY FORGOTTEN",
+  "EMPHASIZE THE FLAWS",
+  "MAKE BLANK VALUABLE",
+  "STATE PROBLEM CLEARLY",
+  "SEARCH IN PROGRESS > FOUND",
+
+  "GARDENING NOT ARCHITECTURE",
+  "CASCADES ARE SOMETIMES SMALL",
+  "REPETITION = A FORM OF CHANGE",
+  "WHEN IS IT FOR? WHO IS IT FOR?",
+  "USE AN UNACCEPTABLE COLOR.HEX",
+  "DESTROY NOTHING / DESTROY THE MOST IMPORTANT THING",
+  "TRUST IN THE YOU OF NOW",
+  "CONSIDER DIFFERENT FADING SYSTEMS",
+  "LET THE SILENCE LEAD",
+  "MOVE TOWARD THE MISTAKE",
+  "COLLAPSE THE STRUCTURE",
+  "BACKGROUND > FOREGROUND",
+  "ASK THE SOUND WHAT IT WANTS",
+  "WHAT TO INCREASE? WHAT TO REDUCE?",
+  "USE THE WHOLE ANIMAL",
+  "WHEN IN DOUBT > KEEP IT FUN"
 ];
 
+const card = document.getElementById("card");
+const box = card.querySelector(".strategy-box");
+const strategyEl = document.getElementById("strategy");
+const drawBtn = document.getElementById("draw");
+const counter = document.getElementById("counter");
 
-// Build a big wall of phrases from your existing strategies array
-const bg = document.getElementById('bg');
-if (bg) {
-  const wall = (strategies.join(' • ') + ' • ').repeat(25);
-  const a = document.createElement('div');
-  const b = document.createElement('div');
-  a.className = 'bgText';
-  b.className = 'bgText delay';
-  a.textContent = wall;
-  b.textContent = wall;
-  bg.append(a, b);
+// Shuffled deck so no card repeats until every card has been drawn.
+let deck = [];
+let last = null;
+let count = 0;
+let flipping = false;
+
+function nextCard() {
+  if (deck.length === 0) {
+    deck = strategies.slice();
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    if (deck[deck.length - 1] === last) deck.unshift(deck.pop());
+  }
+  last = deck.pop();
+  return last;
 }
 
-// === Draw button logic (add this) ===
-let count = 0;
-const drawBtn = document.getElementById('draw');
-const cardEl  = document.getElementById('card');
-const counter = document.getElementById('counter');
+function drawCard() {
+  if (flipping) return;
+  flipping = true;
+  drawBtn.disabled = true;
+  drawBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span>PROCESSING...';
+  card.classList.add("flipping");
 
-drawBtn.addEventListener('click', () => {
-  const card = strategies[Math.floor(Math.random() * strategies.length)];
-  cardEl.classList.remove('show');
-  cardEl.classList.add('flip');
   setTimeout(() => {
-    cardEl.textContent = card;
-    cardEl.classList.remove('flip');
-    cardEl.classList.add('show');
-  }, 300);
-
-  if (counter) {
+    strategyEl.textContent = "> " + nextCard();
     count++;
-    counter.textContent = `Card #${count}`;
+    counter.textContent = `CARD #${count} · ${deck.length} LEFT IN DECK`;
+    card.classList.remove("flipping");
+    box.classList.remove("reveal");
+    void box.offsetWidth;
+    box.classList.add("reveal");
+  }, 400);
+
+  setTimeout(() => {
+    flipping = false;
+    drawBtn.disabled = false;
+    drawBtn.textContent = "DRAW CARD";
+  }, 1200);
+}
+
+drawBtn.addEventListener("click", drawCard);
+document.addEventListener("keydown", (e) => {
+  if ((e.code === "Space" || e.code === "Enter") && document.activeElement !== drawBtn) {
+    e.preventDefault();
+    drawCard();
   }
 });
 
+// Floating particles
+const particles = document.getElementById("particles");
+for (let i = 0; i < 10; i++) {
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.style.color = i % 2 === 0 ? "var(--cyan)" : "var(--yellow)";
+  p.style.left = Math.random() * 100 + "%";
+  p.style.top = Math.random() * 100 + "%";
+  p.style.animationDuration = 3 + Math.random() * 2 + "s";
+  p.style.animationDelay = Math.random() * 2 + "s";
+  particles.appendChild(p);
+}
